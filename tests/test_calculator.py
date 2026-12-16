@@ -7,6 +7,10 @@ class TestOrderService(unittest.TestCase):
         # Сумма 10000 (> 5000): скидка 10% -> 9000, НДС 20% -> 10800.0
         order = {"status": "completed", "items": [{"name": "Тест", "price": 10000, "qty": 1}]}
         self.assertEqual(calculate_order_total(order), 10800.0)
+            def test_promocode_2026(self):
+        # Сумма 10000: скидка 10% (1000) + промокод 15% (1500) = 7500, + НДС 20% = 9000.0
+        order = {"status": "completed", "promo": "PROMO2026", "items": [{"name": "Ноутбук", "price": 10000, "qty": 1}]}
+        self.assertEqual(calculate_order_total(order), 9000.0)
 
     def test_no_discount_under_5000(self):
         # Сумма 5000 (не строго больше 5000): без скидки, НДС 20% -> 6000.0
